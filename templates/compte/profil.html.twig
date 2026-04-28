@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+{% block title %}Mon profil{% endblock %}
+{% block body %}
+<h1>Mon profil</h1>
+<p><strong>Nom :</strong> {{ user.nom }}</p>
+<p><strong>Email :</strong> {{ user.email }}</p>
+<p><strong>Rôles :</strong> {{ user.roles|join(', ') }}</p>
+<p><a class="btn" href="{{ path('app_mes_emprunts') }}">Voir mes emprunts</a></p>
+{% endblock %}

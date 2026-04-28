@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+{% block title %}Accueil - Bibliothèque{% endblock %}
+{% block body %}
+<h1>Bienvenue à la bibliothèque</h1>
+<p>Parcourez notre catalogue de livres et empruntez ceux qui vous intéressent.</p>
+
+<h2>Quelques livres</h2>
+<ul>
+    {% for livre in livres %}
+        <li>
+            <a href="{{ path('app_livre_detail', {id: livre.id}) }}">{{ livre.titre }}</a>
+            - {{ livre.auteur }}
+        </li>
+    {% endfor %}
+</ul>
+
+<p><a class="btn" href="{{ path('app_livres') }}">Voir tous les livres</a></p>
+
+<h2>Catégories</h2>
+<ul>
+    {% for cat in categories %}
+        <li><a href="{{ path('app_livres', {categorie: cat.id}) }}">{{ cat.nom }}</a></li>
+    {% endfor %}
+</ul>
+{% endblock %}

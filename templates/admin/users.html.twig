@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+{% block title %}Admin - Utilisateurs{% endblock %}
+{% block body %}
+<h1>Utilisateurs</h1>
+<table>
+    <tr><th>Id</th><th>Nom</th><th>Email</th><th>Rôles</th><th>Emprunts</th></tr>
+    {% for u in users %}
+    <tr>
+        <td>{{ u.id }}</td>
+        <td>{{ u.nom }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ u.roles|join(', ') }}</td>
+        <td>{{ u.emprunts|length }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+{% block title %}Admin - Livres{% endblock %}
+{% block body %}
+<h1>Gestion des livres</h1>
+<p><a class="btn btn-success" href="{{ path('admin_livre_new') }}">+ Ajouter un livre</a></p>
+<table>
+    <tr><th>Titre</th><th>Auteur</th><th>Catégorie</th><th>Dispo.</th><th>Actions</th></tr>
+    {% for livre in livres %}
+    <tr>
+        <td>{{ livre.titre }}</td>
+        <td>{{ livre.auteur }}</td>
+        <td>{{ livre.categorie ? livre.categorie.nom : '-' }}</td>
+        <td>{{ livre.disponible ? 'Oui' : 'Non' }}</td>
+        <td>
+            <a class="btn" href="{{ path('admin_livre_edit', {id: livre.id}) }}">Modifier</a>
+            <form method="post" action="{{ path('admin_livre_delete', {id: livre.id}) }}" style="display:inline;"
+                  onsubmit="return confirm('Supprimer ce livre ?');">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ livre.id) }}">
+                <button class="btn btn-danger" type="submit">Supprimer</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

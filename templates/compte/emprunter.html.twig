@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+{% block title %}Emprunter un livre{% endblock %}
+{% block body %}
+<h1>Emprunter : {{ livre.titre }}</h1>
+<p>Par {{ livre.auteur }}</p>
+
+{{ form_start(form) }}
+    {{ form_row(form.dateRetourPrevue) }}
+    <button class="btn btn-success" type="submit">Confirmer l'emprunt</button>
+{{ form_end(form) }}
+
+<p style="margin-top: 15px;"><a href="{{ path('app_livre_detail', {id: livre.id}) }}">Annuler</a></p>
+{% endblock %}

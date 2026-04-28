@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ titrePage }}{% endblock %}
+{% block body %}
+<h1>{{ titrePage }}</h1>
+
+{{ form_start(form) }}
+    {{ form_row(form.nom) }}
+    {{ form_row(form.description) }}
+    <button class="btn btn-success" type="submit">Enregistrer</button>
+    <a href="{{ path('admin_categorie_index') }}">Annuler</a>
+{{ form_end(form) }}
+{% endblock %}

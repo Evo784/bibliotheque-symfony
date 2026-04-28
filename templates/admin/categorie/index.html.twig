@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+{% block title %}Admin - Catégories{% endblock %}
+{% block body %}
+<h1>Gestion des catégories</h1>
+<p><a class="btn btn-success" href="{{ path('admin_categorie_new') }}">+ Ajouter une catégorie</a></p>
+<table>
+    <tr><th>Nom</th><th>Description</th><th>Livres</th><th>Actions</th></tr>
+    {% for cat in categories %}
+    <tr>
+        <td>{{ cat.nom }}</td>
+        <td>{{ cat.description }}</td>
+        <td>{{ cat.livres|length }}</td>
+        <td>
+            <a class="btn" href="{{ path('admin_categorie_edit', {id: cat.id}) }}">Modifier</a>
+            <form method="post" action="{{ path('admin_categorie_delete', {id: cat.id}) }}" style="display:inline;"
+                  onsubmit="return confirm('Supprimer cette catégorie ?');">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ cat.id) }}">
+                <button class="btn btn-danger" type="submit">Supprimer</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

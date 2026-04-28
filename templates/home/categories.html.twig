@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+{% block title %}Catégories{% endblock %}
+{% block body %}
+<h1>Catégories</h1>
+<table>
+    <tr><th>Nom</th><th>Description</th><th>Nombre de livres</th><th></th></tr>
+    {% for cat in categories %}
+        <tr>
+            <td>{{ cat.nom }}</td>
+            <td>{{ cat.description }}</td>
+            <td>{{ cat.livres|length }}</td>
+            <td><a class="btn" href="{{ path('app_livres', {categorie: cat.id}) }}">Voir les livres</a></td>
+        </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+{% block title %}Admin - Emprunts{% endblock %}
+{% block body %}
+<h1>Emprunts</h1>
+<table>
+    <tr><th>Utilisateur</th><th>Livre</th><th>Date emprunt</th><th>Retour prévu</th><th>Statut</th><th>Action</th></tr>
+    {% for e in emprunts %}
+    <tr>
+        <td>{{ e.utilisateur.nom }}</td>
+        <td>{{ e.livre.titre }}</td>
+        <td>{{ e.dateEmprunt|date('d/m/Y') }}</td>
+        <td>{{ e.dateRetourPrevue|date('d/m/Y') }}</td>
+        <td>{{ e.statut }}</td>
+        <td>
+            {% if e.statut != 'rendu' %}
+            <form method="post" action="{{ path('admin_emprunt_rendre', {id: e.id}) }}" style="display:inline;">
+                <input type="hidden" name="_token" value="{{ csrf_token('rendre' ~ e.id) }}">
+                <button class="btn btn-success" type="submit">Marquer rendu</button>
+            </form>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
